@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Dueto tests. Run python testes/rodar.py from the project folder.",
+  "dependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

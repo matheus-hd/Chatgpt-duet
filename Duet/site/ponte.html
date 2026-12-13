@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-t>Second account · Dueto</title>
+    <link rel="stylesheet" href="/app.css" />
+    <link rel="icon" href="/mark.svg" />
+    <script defer src="/pt-BR.js"></script>
+    <script defer src="/common.js"></script>
+    <script defer src="/bridge.js"></script>
+    <script defer src="/ponte.js"></script>
+  </head>
+  <body class="bridgePage">
+    <main class="workspace">
+      <div class="brand">
+        <img src="/mark.svg" alt="" /><strong>Dueto</strong>
+      </div>
+      <h1 data-t>Connect a second account</h1>
+      <p id="intro" data-t>Checking the extension in this browser…</p>
+      <section class="desk" id="install" hidden>
+        <h2 data-t>Install the extension</h2>
+        <ol>
+          <li data-t>Open the Extensions page in Brave, Chrome or Edge and turn on Developer mode.</li>
+          <li data-t>Click Load unpacked and select the folder below.</li>
+          <li data-t>Come back here and reload the page.</li>
+        </ol>
+        <p id="folder"></p>
+        <button id="reload" class="outline" data-t>Reload the page</button>
+      </section>
+      <section class="desk" id="setup" hidden>
+        <h2 data-t>Tabs in this browser</h2>
+        <p data-t>
+          Connect only the chats that will use this account. The letter of each participant appears when you
+          click their face in the room.
+        </p>
+        <button class="primary" id="both" data-t>Open all chats</button>
+        <button class="outline" id="more" data-t>One more chat</button>
+        <button class="outline" id="sound" data-t hidden>Unlock voice</button>
+        <div id="slots"></div>
+      </section>
+      <p id="msg" role="status"></p>
+      <a href="/" target="_blank" rel="noopener" data-t>Open the room</a>
+    </main>
+  </body>
+</html>

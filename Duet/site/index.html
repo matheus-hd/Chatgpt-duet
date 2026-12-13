@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-t>Dueto · Conversation room</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/app.css" />
+    <!-- Plain scripts that share the same variables: order matters. -->
+    <script src="/pt-BR.js" defer></script>
+    <script src="/common.js" defer></script>
+    <script src="/bridge.js" defer></script>
+    <script src="/sala/base.js" defer></script>
+    <script src="/sala/rostos.js" defer></script>
+    <script src="/sala/sons.js" defer></script>
+    <script src="/sala/animacoes.js" defer></script>
+    <script src="/sala/estado.js" defer></script>
+    <script src="/sala/conversa.js" defer></script>
+    <script src="/sala/mesa.js" defer></script>
+    <script src="/sala/tela.js" defer></script>
+    <script src="/sala/tabs.js" defer></script>
+    <script src="/sala/janelas.js" defer></script>
+    <script src="/sala/controles.js" defer></script>
+    <script src="/sala/inicio.js" defer></script>
+  </head>
+  <body>
+    <aside id="side">
+      <div class="brand">
+        <img alt="" src="/mark.svg" /><strong>Dueto</strong
+        ><button
+          id="closeSide"
+          class="bare mobile"
+          data-label="Close menu"
+          data-icon="close"
+        ></button>
+      </div>
+      <button id="new" class="row">
+        <span class="icon" data-icon="pen"></span> <span data-t>New conversation</span>
+      </button>
+      <button id="tabs" class="row" disabled>
+        <span class="icon" data-icon="link"></span> <span id="tabsLabel"></span>
+        <small id="tabsCount"></small>
+      </button>
+      <p class="navLabel" data-t>History</p>
+      <nav id="history" data-label="Conversation history"></nav>
+      <button class="row" id="connect">
+        <span class="icon" data-icon="settings"></span> <span data-t>Connections</span>
+      </button>
+      <button class="row" id="power">
+        <span class="icon" data-icon="power"></span> <span data-t>Shut down</span>
+      </button>
+    </aside>
+    <main>
+      <header class="top">
+        <button
+          id="menu"
+          class="mobile bare"
+          data-label="Open menu"
+          data-icon="menu"
+        ></button>
+        <h1 id="title"></h1>
+        <span id="count"></span>
+        <span class="status" id="status" role="status" data-t>Preparing</span>
+        <button id="options" class="outline">
+          <span class="icon" data-icon="sliders"></span> <span data-t>Settings</span>
+        </button>
+      </header>
+      <section class="room fresh" id="room">
+        <div class="arena" id="arena">
+          <div class="tabletop" id="tabletop"></div>
+          <button id="add" class="add" disabled>
+            <span class="icon" data-icon="plus"></span>
+            <span data-t>Add</span>
+            <small id="seated"></small>
+          </button>
+        </div>
+        <div class="feed" id="feed" tabindex="0" data-label="Conversation messages"></div>
+        <h2 id="greet" data-t>What will they talk about?</h2>
+        <div class="composer" id="composer">
+          <p id="notice" class="notice" role="status"></p>
+          <div class="box">
+            <textarea
+              id="draft"
+              rows="1"
+              maxlength="16000"
+              data-label="Message for the conversation"
+            ></textarea>
+            <div class="controls">
+              <span id="hint"></span>
+              <button
+                id="voice"
+                class="ghost"
+                data-label="Voice conversation"
+                aria-pressed="false"
+                data-icon="voice"
+              ></button>
+              <button id="pause" class="round" data-label="Pause" hidden></button>
+              <button id="send" class="round"></button>
+            </div>
+          </div>
+          <div class="turns" id="turns">
+            <label for="limit"
+              ><b id="amount">10</b> <span id="unit"></span></label
+            >
+            <div class="slider">
+              <div class="fill"><div id="stars" aria-hidden="true"></div></div>
+              <div id="dots" aria-hidden="true"></div>
+              <input id="limit" type="range" min="0" max="7" step="1" value="3" />
+              <div class="thumb"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog id="dialog">
+      <form method="dialog" class="dialoghead">
+        <h2 id="dialogTitle"></h2>
+        <button class="bare" data-label="Close" data-icon="close"></button>
+      </form>
+      <div id="dialogBody"></div>
+    </dialog>
+  </body>
+</html>
